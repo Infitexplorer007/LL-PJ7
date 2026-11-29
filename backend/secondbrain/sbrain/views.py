@@ -13,7 +13,7 @@ from .models import Document, ChatMessage
 load_dotenv()
 
 # ---------------------------------------------------------------------------
-# OpenAI client — lazy initialization so Django boots safely
+# OpenAI client — lazy initialization with active environment variable
 # ---------------------------------------------------------------------------
 def _get_openai_client():
     api_key = os.getenv("OPENAI_API_KEY")
