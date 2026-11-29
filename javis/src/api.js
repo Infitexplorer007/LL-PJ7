@@ -3,7 +3,8 @@
  * All requests go to /api/* which Vite proxies to Django on port 8000.
  */
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const PROD_BACKEND = 'https://superb-perception-production-ba828fdb.up.railway.app';
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : PROD_BACKEND);
 const BASE = API_URL ? `${API_URL.replace(/\/$/, '')}/api` : '/api';
 
 async function request(method, path, body = null, isFormData = false) {

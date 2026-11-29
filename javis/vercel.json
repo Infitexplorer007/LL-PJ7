@@ -2,9 +2,13 @@
   "buildCommand": "npm install && npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "env": {
-    "VITE_API_URL": "https://superb-perception-production-ba828fdb.up.railway.app"
-  }
+    {
+      "source": "/api/:path*",
+      "destination": "https://superb-perception-production-ba828fdb.up.railway.app/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
