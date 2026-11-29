@@ -82,14 +82,12 @@ DATABASES = {
 # ---------------------------------------------------------------------------
 # CORS — allow React dev server and Vercel frontend
 # ---------------------------------------------------------------------------
-CORS_ALLOWED_ORIGINS = [
+CORS_ALLOW_ALL_ORIGINS = True
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.railway.app',
+    'https://*.vercel.app',
     'http://localhost:5173',
-    'http://localhost:3000',
-    'http://127.0.0.1:5173',
 ]
-
-# Allow Vercel preview URLs (set to your domain in production)
-CORS_ALLOW_ALL_ORIGINS = DEBUG  # only True while DEBUG=True
 
 # ---------------------------------------------------------------------------
 # Django REST Framework
