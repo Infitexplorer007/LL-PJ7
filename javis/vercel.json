@@ -5,6 +5,6 @@
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "env": {
-    "VITE_API_URL": "https://your-railway-backend.up.railway.app"
+    "VITE_API_URL": "https://superb-perception-production-ba828fdb.up.railway.app"
   }
 }
