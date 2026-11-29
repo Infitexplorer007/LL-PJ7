@@ -100,11 +100,11 @@ REST_FRAMEWORK = {
 # ---------------------------------------------------------------------------
 # Media / uploads
 # ---------------------------------------------------------------------------
-MEDIA_ROOT = PROJECT_ROOT / 'data' / 'uploads'
+MEDIA_ROOT = BASE_DIR / 'data' / 'uploads'
 MEDIA_URL = '/media/'
 
 # ChromaDB persist directory (sibling to uploads)
-CHROMA_ROOT = PROJECT_ROOT / 'data' / 'chroma'
+CHROMA_ROOT = BASE_DIR / 'data' / 'chroma'
 
 # ---------------------------------------------------------------------------
 # Static files
