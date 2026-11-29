@@ -13,9 +13,13 @@ from .models import Document, ChatMessage
 load_dotenv()
 
 # ---------------------------------------------------------------------------
-# OpenAI client — uses OPENAI_API_KEY from .env
+# OpenAI client — lazy initialization so Django boots safely
 # ---------------------------------------------------------------------------
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+def _get_openai_client():
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise ValueError("OPENAI_API_KEY environment variable is not set.")
+    return OpenAI(api_key=api_key)
 
 # In-memory cache  {session_id: chromadb.Collection}
 _collections: dict = {}
@@ -235,11 +239,15 @@ def chat(request):
         # No document — plain AI chat
         prompt = question
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-    )
-    answer = response.choices[0].message.content
+    try:
+        openai_client = _get_openai_client()
+        response = openai_client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": prompt}],
+        )
+        answer = response.choices[0].message.content
+    except Exception as e:
+        answer = f"Error communicating with AI: {str(e)}"
 
     # Persist AI message
     ChatMessage.objects.create(session_id=session_id, role="ai", content=answer)
