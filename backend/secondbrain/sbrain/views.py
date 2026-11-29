@@ -13,13 +13,37 @@ from .models import Document, ChatMessage
 load_dotenv()
 
 # ---------------------------------------------------------------------------
-# OpenAI client — lazy initialization with active environment variable
+# AI Client — supports free Groq, OpenAI, Gemini, or OpenRouter
 # ---------------------------------------------------------------------------
-def _get_openai_client():
-    api_key = os.getenv("OPENAI_API_KEY")
+def _get_ai_config():
+    api_key = os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY") or os.getenv("AI_API_KEY")
+    base_url = os.getenv("OPENAI_BASE_URL")
+    model = os.getenv("AI_MODEL")
+
     if not api_key:
-        raise ValueError("OPENAI_API_KEY environment variable is not set.")
-    return OpenAI(api_key=api_key)
+        raise ValueError("No AI API key set. Please set OPENAI_API_KEY or GROQ_API_KEY.")
+
+    # Auto-detect Groq free tier keys (starts with gsk_)
+    if api_key.startswith("gsk_"):
+        if not base_url:
+            base_url = "https://api.groq.com/openai/v1"
+        if not model:
+            model = "llama-3.3-70b-versatile"
+
+    # Auto-detect OpenRouter keys (starts with sk-or-)
+    elif api_key.startswith("sk-or-"):
+        if not base_url:
+            base_url = "https://openrouter.ai/api/v1"
+        if not model:
+            model = "meta-llama/llama-3.3-70b-instruct:free"
+
+    # Default to standard OpenAI
+    else:
+        if not model:
+            model = "gpt-4o-mini"
+
+    client = OpenAI(api_key=api_key, base_url=base_url)
+    return client, model
 
 # In-memory cache  {session_id: chromadb.Collection}
 _collections: dict = {}
@@ -240,9 +264,9 @@ def chat(request):
         prompt = question
 
     try:
-        openai_client = _get_openai_client()
-        response = openai_client.chat.completions.create(
-            model="gpt-4o-mini",
+        ai_client, ai_model = _get_ai_config()
+        response = ai_client.chat.completions.create(
+            model=ai_model,
             messages=[{"role": "user", "content": prompt}],
         )
         answer = response.choices[0].message.content
