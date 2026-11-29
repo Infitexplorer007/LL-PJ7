@@ -1,0 +1,64 @@
+# ============================================================
+# SECRETS — Never commit these
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Django
+db.sqlite3
+*.sqlite3
+staticfiles/
+media/
+
+# ============================================================
+# Node / Frontend
+# ============================================================
+node_modules/
+dist/
+.vite/
+.cache/
+
+# ============================================================
+# ChromaDB (vector store data — large binary files)
+# ============================================================
+data/chroma/
+
+# Keep uploads folder tracked (but not its contents)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# ============================================================
+# IDE / OS
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
